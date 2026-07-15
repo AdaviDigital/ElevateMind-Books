@@ -3,6 +3,11 @@
    Site script: terminal typing loop, accordion, scroll reveal
    ========================================================= */
 
+/* ---------- Shared DOM helpers ---------- */
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
 document.addEventListener('DOMContentLoaded', () => {
   initTerminal();
   initAccordion();
@@ -11,8 +16,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ---------- Hero terminal typing loop ---------- */
 function initTerminal(){
-  const typedEl = document.getElementById('typed');
-  const responseEl = document.getElementById('response');
+  const typedEl = $('#typed');
+  const responseEl = $('#response');
   if(!typedEl || !responseEl) return;
 
   const prompts = [
@@ -25,7 +30,6 @@ function initTerminal(){
   ];
 
   let i = 0;
-  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
   async function typeText(el, text, speed){
     el.textContent = "";
@@ -62,26 +66,26 @@ function initTerminal(){
 
 /* ---------- "Inside each one" accordion ---------- */
 function initAccordion(){
-  const heads = document.querySelectorAll('.dive-head');
+  const heads = $$('.dive-head');
   if(!heads.length) return;
 
   heads.forEach(head => {
     head.addEventListener('click', () => {
       const item = head.closest('.dive-item');
       const wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.dive-item.open').forEach(el => el.classList.remove('open'));
+      $$('.dive-item.open').forEach(el => el.classList.remove('open'));
       if(!wasOpen) item.classList.add('open');
     });
   });
 
   // Open the first item by default
-  const first = document.querySelector('.dive-item');
+  const first = $('.dive-item');
   if(first) first.classList.add('open');
 }
 
 /* ---------- Fade/slide-in reveal on scroll ---------- */
 function initScrollReveal(){
-  const revealEls = document.querySelectorAll('.reveal');
+  const revealEls = $$('.reveal');
   if(!revealEls.length) return;
 
   const io = new IntersectionObserver((entries) => {
