@@ -95,3 +95,8 @@ function initScrollReveal(){
 
   revealEls.forEach(el => io.observe(el));
 }
+
+/* ---------- Exports for unit testing (no effect in the browser) ---------- */
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { initTerminal, initAccordion, initScrollReveal };
+}
