@@ -4,9 +4,15 @@
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initTerminal();
-  initAccordion();
-  initScrollReveal();
+  // Run each initializer independently so a failure in one does not
+  // silently prevent the others from running, and surface the error.
+  [initTerminal, initAccordion, initScrollReveal].forEach(init => {
+    try {
+      init();
+    } catch (err) {
+      console.error(`${init.name} failed:`, err);
+    }
+  });
 });
 
 /* ---------- Hero terminal typing loop ---------- */
@@ -57,7 +63,9 @@ function initTerminal(){
       i++;
     }
   }
-  loop();
+  // loop() runs forever; if it ever rejects, log it instead of letting it
+  // become a silent unhandled promise rejection.
+  loop().catch(err => console.error('Terminal typing loop stopped:', err));
 }
 
 /* ---------- "Inside each one" accordion ---------- */
@@ -68,6 +76,7 @@ function initAccordion(){
   heads.forEach(head => {
     head.addEventListener('click', () => {
       const item = head.closest('.dive-item');
+      if(!item) return;
       const wasOpen = item.classList.contains('open');
       document.querySelectorAll('.dive-item.open').forEach(el => el.classList.remove('open'));
       if(!wasOpen) item.classList.add('open');
@@ -83,6 +92,13 @@ function initAccordion(){
 function initScrollReveal(){
   const revealEls = document.querySelectorAll('.reveal');
   if(!revealEls.length) return;
+
+  // If IntersectionObserver is unavailable, reveal everything immediately
+  // rather than leaving the content invisible (opacity:0) forever.
+  if(typeof IntersectionObserver === 'undefined'){
+    revealEls.forEach(el => el.classList.add('in'));
+    return;
+  }
 
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
