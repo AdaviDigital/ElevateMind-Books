@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Security: content policy + referrer hardening (defense-in-depth for a static site) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ElevateMind — Professional Ebooks by Taiwo Ajayi</title>
 <meta name="description" content="Five practical guides on prompting AI and building income: for beginners, developers, analysts, educators, and anyone building a second income. Get all five for $30.">
 <meta name="author" content="Taiwo Ajayi">
